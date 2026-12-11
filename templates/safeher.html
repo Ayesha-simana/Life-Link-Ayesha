@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink - SafeHer</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+/* ================= BODY ================= */
+
+body{
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(255,79,129,.12),
+            transparent 35%
+        ),
+        #0b0b0d;
+
+    color:#fff;
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+
+    position:relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #080808,
+            #15151a,
+            #ff4f81
+        );
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px 15px;
+
+    box-shadow:
+        0 8px 30px rgba(255,79,129,.18);
+}
+
+
+.back-btn{
+
+    position:absolute;
+
+    top:16px;
+    left:16px;
+
+    width:44px;
+    height:44px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#17171b;
+
+    color:#ff4f81;
+
+    border:1px solid rgba(255,79,129,.5);
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 15px rgba(255,79,129,.18);
+
+    transition:.2s;
+}
+
+
+.back-btn:hover{
+
+    transform:scale(1.05);
+
+    background:#202026;
+}
+
+
+.header h1{
+
+    font-size:38px;
+
+    margin-bottom:8px;
+
+}
+
+
+.header p{
+
+    font-size:17px;
+
+    color:#f0dce3;
+
+}
+
+
+/* ================= MAIN ================= */
+
+.main{
+
+    width:95%;
+
+    max-width:850px;
+
+    margin:30px auto;
+
+}
+
+
+/* ================= CARD ================= */
+
+.card{
+
+    background:
+        linear-gradient(
+            145deg,
+            #18181c,
+            #101012
+        );
+
+    border-radius:22px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    border:1px solid #29292e;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.55);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+
+/* Pink side line */
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:#ff4f81;
+
+    box-shadow:
+        0 0 12px rgba(255,79,129,.6);
+
+}
+
+
+.card h2{
+
+    color:#ff4f81;
+
+    margin-bottom:18px;
+
+    font-size:25px;
+
+}
+
+
+.card p{
+
+    color:#aaa;
+
+    line-height:1.6;
+
+}
+
+
+/* ================= INPUT ================= */
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#0f0f12;
+
+    color:white;
+
+    border:1px solid #34343a;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    margin-bottom:12px;
+
+    outline:none;
+
+    transition:.2s;
+
+}
+
+
+input::placeholder{
+
+    color:#777;
+
+}
+
+
+input:focus{
+
+    border:1px solid #ff4f81;
+
+    box-shadow:
+        0 0 12px rgba(255,79,129,.15);
+
+}
+
+
+/* ================= BUTTON ================= */
+
+button{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    margin-top:8px;
+
+    transition:.2s;
+
+}
+
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+
+/* ================= SAVE ================= */
+
+.save{
+
+    background:#ff4f81;
+
+    color:white;
+
+    box-shadow:
+        0 5px 18px rgba(255,79,129,.22);
+
+}
+
+
+.save:hover{
+
+    background:#e91e63;
+
+}
+
+
+/* ================= SOS AREA ================= */
+
+.sos-area{
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #18181c,
+            #101012
+        );
+
+    border-radius:25px;
+
+    padding:35px 20px;
+
+    margin-bottom:25px;
+
+    border:1px solid #29292e;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.55);
+
+}
+
+
+.sos-area h2{
+
+    color:#ff4f81;
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+
+.sos-area p{
+
+    color:#999;
+
+    margin-bottom:25px;
+
+}
+
+
+/* ================= BIG SOS ================= */
+
+.sos-button{
+
+    width:190px;
+
+    height:190px;
+
+    border-radius:50%;
+
+    background:#e60023;
+
+    color:white;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    border:12px solid #32141a;
+
+    box-shadow:
+
+        0 0 0 8px rgba(230,0,35,.12),
+
+        0 0 30px rgba(230,0,35,.25),
+
+        0 10px 30px rgba(0,0,0,.5);
+
+    margin:10px auto 20px;
+
+    display:block;
+
+    transition:.2s;
+
+}
+
+
+.sos-button:hover{
+
+    background:#d32f2f;
+
+    transform:scale(1.04);
+
+}
+
+
+.sos-button:active{
+
+    transform:scale(.95);
+
+}
+
+
+/* ================= LOCATION ================= */
+
+.location-box{
+
+    background:#20151a;
+
+    border:1px solid #39252c;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    margin-top:20px;
+
+}
+
+
+.location-box strong{
+
+    color:#ff4f81;
+
+}
+
+
+.location-text{
+
+    margin-top:8px;
+
+    color:#aaa;
+
+    word-break:break-word;
+
+}
+
+
+.location-text a{
+
+    color:#ff4f81;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+
+.location-text a:hover{
+
+    text-decoration:underline;
+
+}
+
+
+.location-button{
+
+    background:#ff4f81;
+
+    color:white;
+
+    box-shadow:
+        0 5px 18px rgba(255,79,129,.18);
+
+}
+
+
+.location-button:hover{
+
+    background:#e91e63;
+
+}
+
+
+/* ================= VOICE ================= */
+
+.voice-button{
+
+    background:#ff4f81;
+
+    color:white;
+
+    box-shadow:
+        0 5px 18px rgba(255,79,129,.18);
+
+}
+
+
+.voice-button:hover{
+
+    background:#e91e63;
+
+}
+
+
+.voice-status{
+
+    text-align:center;
+
+    margin-top:12px;
+
+    color:#999;
+
+    font-size:16px;
+
+}
+
+
+/* ================= EMERGENCY ACTIONS ================= */
+
+.action-buttons{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+}
+
+
+.call-button{
+
+    background:#20242a;
+
+    color:#65b7ff;
+
+    border:1px solid #303944;
+
+}
+
+
+.call-button:hover{
+
+    background:#27303a;
+
+}
+
+
+.sms-button{
+
+    background:#ff4f81;
+
+    color:white;
+
+}
+
+
+.sms-button:hover{
+
+    background:#e91e63;
+
+}
+
+
+/* ================= MESSAGE ================= */
+
+.message{
+
+    display:none;
+
+    background:#18251c;
+
+    color:#72d487;
+
+    border:1px solid #294a31;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer{
+
+    text-align:center;
+
+    color:#777;
+
+    padding:20px;
+
+    font-size:14px;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .header{
+
+        padding:20px 10px;
+
+    }
+
+
+    .header h1{
+
+        font-size:30px;
+
+    }
+
+
+    .header p{
+
+        font-size:15px;
+
+    }
+
+
+    .main{
+
+        width:92%;
+
+        margin:20px auto;
+
+    }
+
+
+    .card{
+
+        padding:20px;
+
+    }
+
+
+    .card h2{
+
+        font-size:22px;
+
+    }
+
+
+    .sos-area{
+
+        padding:25px 15px;
+
+    }
+
+
+    .sos-button{
+
+        width:170px;
+
+        height:170px;
+
+        font-size:38px;
+
+    }
+
+
+    .action-buttons{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <button
+        class="back-btn"
+        onclick="goBack()"
+        title="Back to Dashboard">
+        ←
+    </button>
+
+    <h1>🛡️ SafeHer</h1>
+
+    <p>Emergency Safety Assistant</p>
+
+</div>
+
+
+<div class="main">
+
+
+<!-- ================= EMERGENCY CONTACT ================= -->
+
+<div class="card">
+
+    <h2>👤 Emergency Contact</h2>
+
+    <input
+        type="text"
+        id="contactName"
+        placeholder="Emergency contact name"
+    >
+
+    <input
+        type="tel"
+        id="contactNumber"
+        placeholder="Emergency contact number"
+    >
+
+    <button
+        class="save"
+        onclick="saveContact()">
+        💾 Save Contact
+    </button>
+
+    <div
+        class="message"
+        id="saveMessage">
+        Contact saved successfully!
+    </div>
+
+</div>
+
+
+<!-- ================= SOS ================= -->
+
+<div class="sos-area">
+
+    <h2>🚨 Emergency SOS</h2>
+
+    <p>
+        Press the button when you need immediate help.
+    </p>
+
+    <button
+        class="sos-button"
+        onclick="activateSOS()">
+        SOS
+    </button>
+
+    <p>
+        Your emergency contact will receive your
+        emergency message and location.
+    </p>
+
+</div>
+
+
+<!-- ================= LOCATION ================= -->
+
+<div class="card">
+
+    <h2>📍 Current Location</h2>
+
+    <p>
+        Get your current location before an emergency.
+    </p>
+
+    <button
+        class="location-button"
+        onclick="getLocation()">
+        📍 Get My Location
+    </button>
+
+    <div class="location-box">
+
+        <strong>Location Status:</strong>
+
+        <div
+            class="location-text"
+            id="locationText">
+            Location not available yet.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= VOICE SOS ================= -->
+
+<div class="card">
+
+    <h2>🎤 Voice SOS</h2>
+
+    <p>
+        Say <b>"SOS"</b>,
+        <b>"Emergency"</b> or
+        <b>"Help me"</b>
+        to activate the emergency alert.
+    </p>
+
+    <button
+        class="voice-button"
+        onclick="startVoiceSOS()">
+
+        🎤 Start Voice SOS
+
+    </button>
+
+    <div
+        class="voice-status"
+        id="voiceStatus">
+
+        Voice SOS is ready.
+
+    </div>
+
+</div>
+
+
+<!-- ================= EMERGENCY ACTIONS ================= -->
+
+<div class="card">
+
+    <h2>🚨 Emergency Actions</h2>
+
+    <div class="action-buttons">
+
+        <button
+            class="call-button"
+            onclick="callContact()">
+
+            📞 Call Emergency Contact
+
+        </button>
+
+        <button
+            class="sms-button"
+            onclick="sendSOSMessage()">
+
+            💬 Send SOS SMS
+
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    🛡️ LifeLink SafeHer • Stay Safe, Stay Connected
+
+</div>
+<script>
+
+/* ==========================================
+   GLOBAL LOCATION
+   ========================================== */
+
+let currentLatitude = null;
+let currentLongitude = null;
+let currentMapLink = null;
+
+
+/* ==========================================
+   LOAD SAVED CONTACT
+   ========================================== */
+
+window.onload = function(){
+
+    const savedName =
+        localStorage.getItem("contactName");
+
+    const savedNumber =
+        localStorage.getItem("contactNumber");
+
+
+    if(savedName){
+
+        document.getElementById("contactName").value =
+            savedName;
+
+    }
+
+
+    if(savedNumber){
+
+        document.getElementById("contactNumber").value =
+            savedNumber;
+
+    }
+
+};
+
+
+/* ==========================================
+   SAVE CONTACT
+   ========================================== */
+
+function saveContact(){
+
+    const name =
+        document.getElementById("contactName").value.trim();
+
+    const number =
+        document.getElementById("contactNumber").value.trim();
+
+
+    if(name === "" || number === ""){
+
+        alert("Please enter contact name and number.");
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "contactName",
+        name
+    );
+
+
+    localStorage.setItem(
+        "contactNumber",
+        number
+    );
+
+
+    document.getElementById("saveMessage").style.display =
+        "block";
+
+
+    setTimeout(function(){
+
+        document.getElementById("saveMessage").style.display =
+            "none";
+
+    },3000);
+
+}
+
+
+/* ==========================================
+   GET LOCATION
+   ========================================== */
+
+function getLocation(){
+
+    const locationText =
+        document.getElementById("locationText");
+
+
+    if(!navigator.geolocation){
+
+        locationText.innerText =
+            "Location is not supported on this device.";
+
+        return;
+
+    }
+
+
+    locationText.innerText =
+        "Getting your location...";
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position){
+
+            currentLatitude =
+                position.coords.latitude;
+
+            currentLongitude =
+                position.coords.longitude;
+
+
+            currentMapLink =
+                "https://www.google.com/maps?q=" +
+                currentLatitude +
+                "," +
+                currentLongitude;
+
+
+            locationText.innerHTML =
+                "📍 Location found.<br><br>" +
+
+                "<a href='" +
+                currentMapLink +
+                "' target='_blank'>" +
+
+                "Open location in Google Maps" +
+
+                "</a>";
+
+        },
+
+
+        function(){
+
+            locationText.innerText =
+                "Unable to get location. Please allow location permission.";
+
+        },
+
+
+        {
+            enableHighAccuracy:true,
+            timeout:10000,
+            maximumAge:0
+        }
+
+    );
+
+}
+
+
+/* ==========================================
+   CREATE SOS MESSAGE
+   ========================================== */
+
+function createSOSMessage(){
+
+    const name =
+        localStorage.getItem("contactName") ||
+        "Emergency Contact";
+
+
+    let message =
+        "🚨 LIFE LINK SOS ALERT 🚨\n\n" +
+
+        "I need help. Please contact me immediately.\n\n" +
+
+        "Emergency Contact: " +
+        name;
+
+
+    if(currentMapLink){
+
+        message +=
+            "\n\n📍 My Current Location:\n" +
+            currentMapLink;
+
+    }
+
+    else{
+
+        message +=
+            "\n\n📍 Location is currently unavailable.";
+
+    }
+
+
+    return message;
+
+}
+
+
+/* ==========================================
+   SOS BUTTON
+   ========================================== */
+
+function activateSOS(){
+
+    const contactNumber =
+        localStorage.getItem("contactNumber");
+
+
+    if(!contactNumber){
+
+        alert(
+            "Please save an emergency contact first."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            "🚨 ACTIVATE SOS?\n\n" +
+
+            "An emergency message will be prepared " +
+
+            "with your current location.\n\n" +
+
+            "Press OK to continue."
+
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    if(!currentMapLink){
+
+        if(navigator.geolocation){
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position){
+
+                    currentLatitude =
+                        position.coords.latitude;
+
+                    currentLongitude =
+                        position.coords.longitude;
+
+
+                    currentMapLink =
+                        "https://www.google.com/maps?q=" +
+                        currentLatitude +
+                        "," +
+                        currentLongitude;
+
+
+                    openSOSMessage();
+
+                },
+
+
+                function(){
+
+                    openSOSMessage();
+
+                },
+
+
+                {
+                    enableHighAccuracy:true,
+                    timeout:8000
+                }
+
+            );
+
+        }
+
+        else{
+
+            openSOSMessage();
+
+        }
+
+    }
+
+    else{
+
+        openSOSMessage();
+
+    }
+
+}
+
+
+/* ==========================================
+   OPEN SOS MESSAGE
+   ========================================== */
+
+function openSOSMessage(){
+
+    const contactNumber =
+        localStorage.getItem("contactNumber");
+
+
+    if(!contactNumber){
+
+        alert(
+            "Emergency contact number not found."
+        );
+
+        return;
+
+    }
+
+
+    const message =
+        createSOSMessage();
+
+
+    const smsURL =
+        "sms:" +
+        contactNumber +
+        "?body=" +
+        encodeURIComponent(message);
+
+
+    window.location.href =
+        smsURL;
+
+}
+
+
+/* ==========================================
+   SEND SOS SMS
+   ========================================== */
+
+function sendSOSMessage(){
+
+    const contactNumber =
+        localStorage.getItem("contactNumber");
+
+
+    if(!contactNumber){
+
+        alert(
+            "Please save an emergency contact first."
+        );
+
+        return;
+
+    }
+
+
+    const message =
+        createSOSMessage();
+
+
+    const smsURL =
+        "sms:" +
+        contactNumber +
+        "?body=" +
+        encodeURIComponent(message);
+
+
+    window.location.href =
+        smsURL;
+
+}
+
+
+/* ==========================================
+   CALL EMERGENCY CONTACT
+   ========================================== */
+
+function callContact(){
+
+    const contactNumber =
+        localStorage.getItem("contactNumber");
+
+
+    if(!contactNumber){
+
+        alert(
+            "Please save an emergency contact first."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "📞 Call your emergency contact now?"
+        );
+
+
+    if(confirmed){
+
+        window.location.href =
+            "tel:" + contactNumber;
+
+    }
+
+}
+
+
+/* ==========================================
+   VOICE SOS
+   ========================================== */
+
+let activeVoiceRecognition = null;
+
+let voiceListeningActive = false;
+
+let sosAlreadyDetected = false;
+
+
+/* ==========================================
+   PROCESS SPOKEN COMMAND
+   ========================================== */
+
+function processVoiceCommand(
+    spokenText,
+    voiceStatus
+){
+
+    if(
+        !spokenText ||
+        sosAlreadyDetected
+    ){
+
+        return;
+
+    }
+
+
+    const text =
+        spokenText
+        .toLowerCase()
+        .trim();
+
+
+    console.log(
+        "Voice heard:",
+        text
+    );
+
+
+    voiceStatus.innerText =
+        "You said: " + text;
+
+
+    if(
+
+        text.includes("sos") ||
+
+        text.includes("emergency") ||
+
+        text.includes("help me")
+
+    ){
+
+        sosAlreadyDetected =
+            true;
+
+
+        voiceListeningActive =
+            false;
+
+
+        voiceStatus.innerText =
+            "🚨 SOS detected! Preparing emergency alert...";
+
+
+        if(activeVoiceRecognition){
+
+            try{
+
+                activeVoiceRecognition.stop();
+
+            }
+
+            catch(error){
+
+                console.log(error);
+
+            }
+
+        }
+
+
+        setTimeout(function(){
+
+            activateSOS();
+
+        },500);
+
+    }
+
+}
+
+
+/* ==========================================
+   START VOICE SOS
+   ========================================== */
+
+function startVoiceSOS(){
+
+    const voiceStatus =
+        document.getElementById(
+            "voiceStatus"
+        );
+
+
+    if(voiceListeningActive){
+
+        voiceStatus.innerText =
+            "🎤 Voice SOS is already listening.";
+
+        return;
+
+    }
+
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if(!SpeechRecognition){
+
+        voiceStatus.innerText =
+            "❌ Voice recognition is not supported. Please use Google Chrome.";
+
+        return;
+
+    }
+
+
+    sosAlreadyDetected =
+        false;
+
+    voiceListeningActive =
+        false;
+
+
+    const recognition =
+        new SpeechRecognition();
+
+
+    activeVoiceRecognition =
+        recognition;
+
+
+    recognition.lang =
+        "en-IN";
+
+
+    recognition.continuous =
+        false;
+
+
+    recognition.interimResults =
+        true;
+
+
+    recognition.maxAlternatives =
+        1;
+
+
+    /* ======================================
+       RECOGNITION START
+       ====================================== */
+
+    recognition.onstart =
+        function(){
+
+            voiceListeningActive =
+                true;
+
+
+            voiceStatus.innerText =
+                "🎤 Listening... Say SOS, Emergency or Help me";
+
+        };
+
+
+    /* ======================================
+       RECOGNITION RESULT
+       ====================================== */
+
+    recognition.onresult =
+        function(event){
+
+            let transcript =
+                "";
+
+
+            for(
+
+                let i =
+                    event.resultIndex;
+
+                i <
+                    event.results.length;
+
+                i++
+
+            ){
+
+                transcript +=
+                    event.results[i][0].transcript;
+
+            }
+
+
+            transcript =
+                transcript
+                .toLowerCase()
+                .trim();
+
+
+            console.log(
+                "Speech result:",
+                transcript
+            );
+
+
+            if(
+
+                transcript.includes("sos") ||
+
+                transcript.includes("emergency") ||
+
+                transcript.includes("help me")
+
+            ){
+
+                processVoiceCommand(
+
+                    transcript,
+
+                    voiceStatus
+
+                );
+
+            }
+
+            else{
+
+                voiceStatus.innerText =
+                    "🎤 Heard: " + transcript;
+
+            }
+
+        };
+
+
+    /* ======================================
+       RECOGNITION ERROR
+       ====================================== */
+
+    recognition.onerror =
+        function(event){
+
+            console.log(
+                "Speech recognition error:",
+                event.error
+            );
+
+
+            voiceListeningActive =
+                false;
+
+
+            if(
+                event.error ===
+                "not-allowed"
+            ){
+
+                voiceStatus.innerText =
+                    "🎤 Microphone permission denied. Allow microphone access and try again.";
+
+            }
+
+
+            else if(
+                event.error ===
+                "no-speech"
+            ){
+
+                voiceStatus.innerText =
+                    "🎤 No speech detected. Click Start Voice SOS and try again.";
+
+            }
+
+
+            else if(
+                event.error ===
+                "network"
+            ){
+
+                voiceStatus.innerText =
+                    "🌐 Browser speech service unavailable. Please use Google Chrome and check your internet.";
+
+            }
+
+
+            else if(
+                event.error ===
+                "aborted"
+            ){
+
+                if(!sosAlreadyDetected){
+
+                    voiceStatus.innerText =
+                        "🎤 Voice SOS stopped. Try again.";
+
+                }
+
+            }
+
+
+            else{
+
+                voiceStatus.innerText =
+                    "❌ Voice error: " +
+                    event.error;
+
+            }
+
+        };
+
+
+    /* ======================================
+       RECOGNITION END
+       ====================================== */
+
+    recognition.onend =
+        function(){
+
+            voiceListeningActive =
+                false;
+
+
+            if(!sosAlreadyDetected){
+
+                voiceStatus.innerText =
+                    "🎤 Voice SOS stopped. Click again to try.";
+
+            }
+
+        };
+
+
+    /* ======================================
+       START RECOGNITION
+       ====================================== */
+
+    try{
+
+        voiceStatus.innerText =
+            "🎤 Starting voice recognition...";
+
+
+        recognition.start();
+
+    }
+
+    catch(error){
+
+        console.log(
+            "Recognition start error:",
+            error
+        );
+
+
+        voiceListeningActive =
+            false;
+
+
+        voiceStatus.innerText =
+            "❌ Could not start voice recognition. Try again.";
+
+    }
+
+}
+
+
+/* ==========================================
+   BACK TO DASHBOARD
+   ========================================== */
+
+function goBack(){
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

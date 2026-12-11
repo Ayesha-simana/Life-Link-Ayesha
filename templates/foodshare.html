@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink - FoodShare</title>
+
+<style>
+
+/* =====================================================
+   BASIC
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    padding-bottom:100px;
+
+    background:
+    radial-gradient(
+        circle at top right,
+        rgba(255,79,129,.12),
+        transparent 35%
+    ),
+    #0b0b0d;
+
+    color:#fff;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #080808,
+        #15151a,
+        #ff4f81
+    );
+
+    color:white;
+
+    padding:20px;
+
+    border-bottom-left-radius:25px;
+    border-bottom-right-radius:25px;
+
+    box-shadow:
+    0 8px 30px
+    rgba(255,79,129,.18);
+
+}
+
+.header-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+header h1{
+
+    font-size:28px;
+
+}
+
+header p{
+
+    margin-top:6px;
+
+    font-size:14px;
+
+    color:#f0dce3;
+
+}
+
+
+/* =====================================================
+   HEADER BACK BUTTON
+===================================================== */
+
+.back{
+
+    background:#17171b;
+
+    color:#ff4f81;
+
+    border:1px solid
+    rgba(255,79,129,.5);
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px
+    rgba(255,79,129,.18);
+
+    transition:.2s;
+
+}
+
+.back:hover{
+
+    background:#202026;
+
+    transform:scale(1.05);
+
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.intro{
+
+    padding:20px;
+
+}
+
+.intro h2{
+
+    color:#ff4f81;
+
+    margin-bottom:8px;
+
+    font-size:23px;
+
+}
+
+.intro p{
+
+    color:#aaa;
+
+    line-height:1.6;
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+.notification{
+
+    display:none;
+
+    margin:0 20px 20px;
+
+    padding:15px;
+
+    background:#20151a;
+
+    border:1px solid #39252c;
+
+    border-left:5px solid #ff4f81;
+
+    border-radius:12px;
+
+    color:#ccc;
+
+    line-height:1.5;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,.35);
+
+}
+
+.notification b{
+
+    color:#ff4f81;
+
+}
+
+
+/* =====================================================
+   MAIN OPTIONS
+===================================================== */
+
+.options{
+
+    padding:0 20px 20px;
+
+}
+
+
+.option-card{
+
+    background:
+    linear-gradient(
+        145deg,
+        #18181c,
+        #101012
+    );
+
+    padding:22px;
+
+    border-radius:20px;
+
+    margin-bottom:18px;
+
+    border:1px solid #29292e;
+
+    box-shadow:
+    0 8px 25px
+    rgba(0,0,0,.55);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.option-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:#ff4f81;
+
+    box-shadow:
+    0 0 12px
+    rgba(255,79,129,.6);
+
+}
+
+
+.option-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:
+    rgba(255,79,129,.45);
+
+    box-shadow:
+    0 10px 30px
+    rgba(255,79,129,.12);
+
+}
+
+
+.option-icon{
+
+    font-size:35px;
+
+    margin-bottom:10px;
+
+}
+
+
+.option-card h2{
+
+    color:#ff4f81;
+
+    margin-bottom:8px;
+
+}
+
+
+.option-card p{
+
+    color:#aaa;
+
+    line-height:1.6;
+
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-container{
+
+    display:none;
+
+    padding:20px;
+
+}
+
+
+.form-box{
+
+    background:
+    linear-gradient(
+        145deg,
+        #18181c,
+        #101012
+    );
+
+    padding:22px;
+
+    border-radius:20px;
+
+    border:1px solid #29292e;
+
+    box-shadow:
+    0 8px 25px
+    rgba(0,0,0,.55);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.form-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:#ff4f81;
+
+    box-shadow:
+    0 0 12px
+    rgba(255,79,129,.6);
+
+}
+
+
+.form-box h2{
+
+    color:#ff4f81;
+
+    margin-bottom:18px;
+
+}
+
+
+label{
+
+    display:block;
+
+    margin-top:14px;
+
+    margin-bottom:6px;
+
+    color:#ccc;
+
+    font-weight:bold;
+
+}
+
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #34343a;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    outline:none;
+
+    background:#0f0f12;
+
+    color:white;
+
+    transition:.2s;
+
+}
+
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#777;
+
+}
+
+
+textarea{
+
+    resize:none;
+
+    height:90px;
+
+}
+
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#ff4f81;
+
+    box-shadow:
+    0 0 12px
+    rgba(255,79,129,.15);
+
+}
+
+
+select option{
+
+    background:#18181c;
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.submit-btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4f81,
+        #e91e63
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 5px 18px
+    rgba(255,79,129,.22);
+
+    transition:.2s;
+
+}
+
+
+.submit-btn:hover{
+
+    background:#e91e63;
+
+    transform:translateY(-1px);
+
+}
+
+
+.submit-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+.back-btn{
+
+    width:100%;
+
+    margin-top:10px;
+
+    padding:12px;
+
+    border:1px solid #34343a;
+
+    border-radius:12px;
+
+    background:#17171b;
+
+    color:#aaa;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.back-btn:hover{
+
+    background:#202026;
+
+    color:#ff4f81;
+
+    border-color:#ff4f81;
+
+}
+
+
+/* =====================================================
+   FOOD LIST
+===================================================== */
+
+.food-list{
+
+    display:none;
+
+    padding:20px;
+
+}
+
+
+.food-list h2{
+
+    color:#ff4f81;
+
+    margin-bottom:15px;
+
+}
+
+
+.food-card{
+
+    background:
+    linear-gradient(
+        145deg,
+        #18181c,
+        #101012
+    );
+
+    padding:20px;
+
+    border-radius:18px;
+
+    margin-bottom:15px;
+
+    border:1px solid #29292e;
+
+    box-shadow:
+    0 8px 20px
+    rgba(0,0,0,.5);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.food-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:#ff4f81;
+
+}
+
+
+.food-card h3{
+
+    color:#ff4f81;
+
+    margin-bottom:10px;
+
+}
+
+
+.food-card p{
+
+    color:#aaa;
+
+    line-height:1.7;
+
+}
+
+
+.food-card button{
+
+    margin-top:12px;
+
+    padding:11px 18px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#ff4f81;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.2s;
+
+}
+
+
+.food-card button:hover{
+
+    background:#e91e63;
+
+    transform:translateY(-1px);
+
+}
+
+
+/* =====================================================
+   BOTTOM NAV
+===================================================== */
+
+.bottom-nav{
+
+    position:fixed;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+
+    background:#101012;
+
+    border-top:1px solid #29292e;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    padding:10px;
+
+    box-shadow:
+    0 -5px 20px
+    rgba(0,0,0,.6);
+
+    z-index:999;
+
+}
+
+
+.bottom-nav div{
+
+    text-align:center;
+
+    font-size:14px;
+
+    color:#999;
+
+    cursor:pointer;
+
+    padding:3px 10px;
+
+    transition:.2s;
+
+}
+
+
+.bottom-nav div:hover{
+
+    color:#ff4f81;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    header{
+
+        padding:18px;
+
+    }
+
+
+    header h1{
+
+        font-size:25px;
+
+    }
+
+
+    .intro{
+
+        padding:18px;
+
+    }
+
+
+    .intro h2{
+
+        font-size:21px;
+
+    }
+
+
+    .options{
+
+        padding:0 15px 20px;
+
+    }
+
+
+    .form-container{
+
+        padding:15px;
+
+    }
+
+
+    .food-list{
+
+        padding:15px;
+
+    }
+
+
+    .option-card{
+
+        padding:20px;
+
+    }
+
+
+    .form-box{
+
+        padding:20px;
+
+    }
+
+
+    .back{
+
+        width:40px;
+
+        height:40px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="header-top">
+
+        <div>
+
+            <h1>🍱 FoodShare</h1>
+
+            <p>
+                Share food. Save food. Help people.
+            </p>
+
+        </div>
+
+        <button class="back" onclick="goBack()">
+            ←
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= INTRO ================= -->
+
+<div class="intro">
+
+    <h2>
+        Give surplus food a purpose ❤️
+    </h2>
+
+    <p>
+        Hotels, companies, marriage halls, caterers and
+        other organizations can share extra food with
+        nearby orphanages, schools, hostels and shelters.
+    </p>
+
+</div>
+
+
+
+<!-- ================= NOTIFICATION ================= -->
+
+<div class="notification" id="notification">
+
+    🔔 <b>Food Available Nearby!</b><br>
+
+    A new food donation has been posted.
+    Registered organizations can check the details
+    and arrange pickup.
+
+</div>
+
+
+
+<!-- ================= OPTIONS ================= -->
+
+<div class="options" id="options">
+
+
+    <!-- SHARE FOOD -->
+
+    <div class="option-card" onclick="showShareForm()">
+
+        <div class="option-icon">
+            🍱
+        </div>
+
+        <h2>
+            Share Food
+        </h2>
+
+        <p>
+            Have extra food from a hotel, company,
+            marriage hall, event or catering service?
+            Register it here and help someone in need.
+        </p>
+
+    </div>
+
+
+
+    <!-- FIND FOOD -->
+
+    <div class="option-card" onclick="showFoodList()">
+
+        <div class="option-icon">
+            🏠
+        </div>
+
+        <h2>
+            Find Available Food
+        </h2>
+
+        <p>
+            Orphanages, schools, hostels and shelters
+            can find nearby food donations and arrange
+            pickup.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= SHARE FOOD FORM ================= -->
+
+<div class="form-container" id="shareForm">
+
+    <div class="form-box">
+
+        <h2>
+            🍱 Share Surplus Food
+        </h2>
+
+
+        <label>
+            Organization / Venue Name
+        </label>
+
+        <input
+            type="text"
+            id="organization"
+            placeholder="Example: ABC Marriage Hall"
+        >
+
+
+        <label>
+            Type of Organization
+        </label>
+
+        <select id="organizationType">
+
+            <option value="">
+                Select type
+            </option>
+
+            <option>
+                Hotel / Restaurant
+            </option>
+
+            <option>
+                Marriage Hall
+            </option>
+
+            <option>
+                Engagement Hall
+            </option>
+
+            <option>
+                Company
+            </option>
+
+            <option>
+                Catering Service
+            </option>
+
+            <option>
+                School / College
+            </option>
+
+            <option>
+                Other
+            </option>
+
+        </select>
+
+
+        <label>
+            Food Type
+        </label>
+
+        <input
+            type="text"
+            id="foodType"
+            placeholder="Example: Rice, Sambar, Meals"
+        >
+
+
+        <label>
+            Approximate Quantity
+        </label>
+
+        <input
+            type="text"
+            id="quantity"
+            placeholder="Example: 50 meals"
+        >
+
+
+        <label>
+            Pickup Location
+        </label>
+
+        <input
+            type="text"
+            id="location"
+            placeholder="Enter pickup location"
+        >
+
+
+        <label>
+            Available Until
+        </label>
+
+        <input
+            type="time"
+            id="availableTime"
+        >
+
+
+        <label>
+            Contact Number
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter contact number"
+        >
+
+
+        <label>
+            Additional Information
+        </label>
+
+        <textarea
+            id="details"
+            placeholder="Add any useful information about the food..."
+        ></textarea>
+
+
+        <button
+            class="submit-btn"
+            onclick="shareFood()"
+        >
+            📤 Share Food
+        </button>
+
+
+        <button
+            class="back-btn"
+            onclick="showOptions()"
+        >
+            ← Back
+        </button>
+
+    </div>
+
+</div>
+<!-- ================= FOOD LIST ================= -->
+
+<div class="food-list" id="foodList">
+
+    <h2>
+        🍱 Available Food Nearby
+    </h2>
+
+
+    <!-- SAMPLE FOOD 1 -->
+
+    <div class="food-card">
+
+        <h3>
+            🏨 ABC Marriage Hall
+        </h3>
+
+        <p>
+            🍚 Food: Vegetarian Meals
+            <br>
+
+            👥 Quantity: 50 meals
+            <br>
+
+            📍 Location: Nearby Area
+            <br>
+
+            ⏰ Available until: 9:00 PM
+        </p>
+
+        <button onclick="requestFood('ABC Marriage Hall')">
+            📍 Request Pickup
+        </button>
+
+    </div>
+
+
+
+    <!-- SAMPLE FOOD 2 -->
+
+    <div class="food-card">
+
+        <h3>
+            🏢 XYZ Company
+        </h3>
+
+        <p>
+            🍱 Food: Rice & Curry
+            <br>
+
+            👥 Quantity: 30 meals
+            <br>
+
+            📍 Location: Nearby Area
+            <br>
+
+            ⏰ Available until: 8:00 PM
+        </p>
+
+        <button onclick="requestFood('XYZ Company')">
+            📍 Request Pickup
+        </button>
+
+    </div>
+
+
+    <button
+        class="back-btn"
+        onclick="showOptions()"
+    >
+        ← Back
+    </button>
+
+</div>
+
+
+
+<!-- ================= BOTTOM NAV ================= -->
+
+<div class="bottom-nav">
+
+    <div onclick="location.href='dashboard.html'">
+        🏠
+        <br>
+        Home
+    </div>
+
+    <div onclick="location.href='safeher.html'">
+        🛡
+        <br>
+        SafeHer
+    </div>
+
+    <div onclick="location.href='bloodconnect.html'">
+        🩸
+        <br>
+        Blood
+    </div>
+
+    <div onclick="location.href='profile.html'">
+        👤
+        <br>
+        Profile
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* ================= GO BACK ================= */
+
+function goBack(){
+
+    location.href = "dashboard.html";
+
+}
+
+
+/* ================= SHOW OPTIONS ================= */
+
+function showOptions(){
+
+    document.getElementById("options").style.display = "block";
+
+    document.getElementById("shareForm").style.display = "none";
+
+    document.getElementById("foodList").style.display = "none";
+
+    document.getElementById("notification").style.display = "none";
+
+}
+
+
+/* ================= SHARE FORM ================= */
+
+function showShareForm(){
+
+    document.getElementById("options").style.display = "none";
+
+    document.getElementById("shareForm").style.display = "block";
+
+    document.getElementById("foodList").style.display = "none";
+
+}
+
+
+/* ================= FOOD LIST ================= */
+
+function showFoodList(){
+
+    document.getElementById("options").style.display = "none";
+
+    document.getElementById("shareForm").style.display = "none";
+
+    document.getElementById("foodList").style.display = "block";
+
+}
+
+
+/* ================= SHARE FOOD ================= */
+
+function shareFood(){
+
+    let organization =
+        document.getElementById("organization").value;
+
+    let foodType =
+        document.getElementById("foodType").value;
+
+    let quantity =
+        document.getElementById("quantity").value;
+
+    let location =
+        document.getElementById("location").value;
+
+    if(
+        organization === "" ||
+        foodType === "" ||
+        quantity === "" ||
+        location === ""
+    ){
+
+        alert("⚠️ Please fill the required food details.");
+
+        return;
+
+    }
+
+
+    alert(
+        "✅ Food successfully registered!\n\n" +
+        "Nearby organizations can now see this food donation."
+    );
+
+
+    document.getElementById("notification").style.display = "block";
+
+    showOptions();
+
+}
+
+
+/* ================= REQUEST FOOD ================= */
+
+function requestFood(place){
+
+    alert(
+        "📍 Pickup request sent to " +
+        place +
+        "."
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

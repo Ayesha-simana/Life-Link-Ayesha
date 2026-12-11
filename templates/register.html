@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LifeLink - Register</title>
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+            radial-gradient(
+                circle at top right,
+                rgba(255,79,129,.16),
+                transparent 35%
+            ),
+            radial-gradient(
+                circle at bottom left,
+                rgba(255,79,129,.08),
+                transparent 35%
+            ),
+            #0b0b0d;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            color: white;
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            background:
+            linear-gradient(
+                145deg,
+                #15151a,
+                #0e0e10
+            );
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            border: 1px solid #29292e;
+
+            box-shadow:
+            0 20px 50px rgba(0,0,0,.65),
+            0 0 30px rgba(255,79,129,.08);
+        }
+
+
+        /* =========================
+           LEFT SIDE
+        ========================= */
+
+        .left {
+
+            width: 38%;
+
+            background:
+            radial-gradient(
+                circle at top,
+                rgba(255,79,129,.18),
+                transparent 45%
+            ),
+            linear-gradient(
+                145deg,
+                #15151a,
+                #0b0b0d
+            );
+
+            color: white;
+
+            padding: 40px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            position: relative;
+        }
+
+
+        /* PINK ACCENT */
+
+        .left::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 4px;
+            height: 100%;
+
+            background: #ff4f81;
+
+            box-shadow:
+            0 0 18px
+            rgba(255,79,129,.65);
+        }
+
+
+        .left h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 20px;
+
+            letter-spacing: 1px;
+
+            color: #ff4f81;
+
+            text-shadow:
+            0 0 18px
+            rgba(255,79,129,.25);
+        }
+
+
+        .left p {
+
+            font-size: 18px;
+
+            line-height: 28px;
+
+            color: #ccc;
+        }
+
+
+        /* =========================
+           RIGHT SIDE
+        ========================= */
+
+        .right {
+
+            width: 62%;
+
+            padding: 40px;
+
+            background:
+            linear-gradient(
+                145deg,
+                #18181c,
+                #101012
+            );
+
+            position: relative;
+        }
+
+
+        /* TOP PINK LINE */
+
+        .right::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 3px;
+
+            background:
+            linear-gradient(
+                90deg,
+                transparent,
+                #ff4f81,
+                transparent
+            );
+
+            box-shadow:
+            0 0 15px
+            rgba(255,79,129,.5);
+        }
+
+
+        .right h2 {
+
+            color: #ff4f81;
+
+            margin-bottom: 8px;
+
+            font-size: 28px;
+        }
+
+
+        .subtitle {
+
+            color: #999;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin: 7px 0;
+
+            border:
+            1px solid #34343a;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            transition: .3s;
+
+            background: #0f0f12;
+
+            color: white;
+        }
+
+
+        input::placeholder {
+
+            color: #777;
+        }
+
+
+        select {
+
+            color: #aaa;
+
+            cursor: pointer;
+        }
+
+
+        select option {
+
+            background: #15151a;
+
+            color: white;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #ff4f81;
+
+            box-shadow:
+            0 0 0 3px
+            rgba(255,79,129,.10),
+            0 0 15px
+            rgba(255,79,129,.08);
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 20px;
+
+            border: none;
+
+            background:
+            linear-gradient(
+                135deg,
+                #ff4f81,
+                #e91e63
+            );
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+            box-shadow:
+            0 6px 18px
+            rgba(255,79,129,.20);
+        }
+
+
+        button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+            0 8px 22px
+            rgba(255,79,129,.30);
+        }
+
+
+        button:active {
+
+            transform: scale(.98);
+        }
+
+
+        button:disabled {
+
+            background: #555;
+
+            color: #aaa;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+            box-shadow: none;
+        }
+
+
+        /* =========================
+           LOGIN LINK
+        ========================= */
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 15px;
+
+            font-size: 14px;
+
+            color: #888;
+        }
+
+
+        .login-link a {
+
+            color: #ff4f81;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            body {
+
+                padding: 0;
+
+                align-items: flex-start;
+            }
+
+
+            .container {
+
+                flex-direction: column;
+
+                width: 100%;
+
+                min-height: 100vh;
+
+                border-radius: 0;
+
+                border: none;
+
+                box-shadow: none;
+            }
+
+
+            .left,
+            .right {
+
+                width: 100%;
+            }
+
+
+            .left {
+
+                padding: 30px 20px;
+
+                min-height: 220px;
+            }
+
+
+            .left h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            .left p {
+
+                font-size: 16px;
+
+                line-height: 24px;
+            }
+
+
+            .right {
+
+                padding: 30px 22px 40px;
+            }
+
+        }
+
+
+        /* =========================
+           SMALL PHONES
+        ========================= */
+
+        @media (max-width: 380px) {
+
+            .left {
+
+                padding: 25px 16px;
+
+            }
+
+
+            .left h1 {
+
+                font-size: 29px;
+
+            }
+
+
+            .left p {
+
+                font-size: 14px;
+
+            }
+
+
+            .right {
+
+                padding: 25px 16px 35px;
+
+            }
+
+
+            .right h2 {
+
+                font-size: 25px;
+
+            }
+
+
+            input,
+            select {
+
+                padding: 13px;
+
+                font-size: 15px;
+
+            }
+
+
+            button {
+
+                padding: 13px;
+
+                font-size: 16px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <!-- =========================
+             LEFT SIDE
+        ========================= -->
+
+        <div class="left">
+
+            <h1>
+                ❤️ LifeLink
+            </h1>
+
+
+            <p>
+
+                Create your profile to access
+
+                <br><br>
+
+                🛡️ SafeHer
+
+                <br><br>
+
+                🩸 BloodConnect
+
+                <br><br>
+
+                🍱 FoodShare
+
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             RIGHT SIDE
+        ========================= -->
+
+        <div class="right">
+
+            <h2>
+                Create Profile
+            </h2>
+
+
+            <p class="subtitle">
+
+                Enter your details to create
+                your LifeLink account.
+
+            </p>
+
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Full Name"
+                autocomplete="name"
+            >
+
+
+            <input
+                type="number"
+                id="age"
+                placeholder="Age"
+                min="13"
+                max="100"
+            >
+
+
+            <select id="gender">
+
+                <option value="">
+                    Select Gender
+                </option>
+
+                <option value="Female">
+                    Female
+                </option>
+
+                <option value="Male">
+                    Male
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                autocomplete="email"
+            >
+
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create Password"
+                autocomplete="new-password"
+            >
+
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Phone Number"
+                autocomplete="tel"
+            >
+
+
+            <input
+                type="text"
+                id="blood"
+                placeholder="Blood Group (Example: O+)"
+            >
+
+
+            <input
+                type="text"
+                id="address"
+                placeholder="Address"
+                autocomplete="street-address"
+            >
+
+
+            <input
+                type="tel"
+                id="emergency"
+                placeholder="Emergency Contact Number"
+            >
+
+
+            <button
+                id="registerButton"
+                type="button"
+            >
+
+                Create Profile
+
+            </button>
+
+
+            <div class="login-link">
+
+                Already have an account?
+
+                <a href="index.html">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FIREBASE REGISTRATION
+    ========================= -->
+
+    <script type="module">
+
+        import { auth, db } from "./firebase.js";
+
+        import {
+            createUserWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+        import {
+            doc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+        const registerButton =
+            document.getElementById("registerButton");
+
+
+        registerButton.addEventListener(
+            "click",
+            register
+        );
+
+
+        async function register() {
+
+            // Get values
+
+            const name =
+                document
+                .getElementById("name")
+                .value
+                .trim();
+
+
+            const age =
+                document
+                .getElementById("age")
+                .value
+                .trim();
+
+
+            const gender =
+                document
+                .getElementById("gender")
+                .value;
+
+
+            const email =
+                document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+            const password =
+                document
+                .getElementById("password")
+                .value;
+
+
+            const phone =
+                document
+                .getElementById("phone")
+                .value
+                .trim();
+
+
+            const blood =
+                document
+                .getElementById("blood")
+                .value
+                .trim();
+
+
+            const address =
+                document
+                .getElementById("address")
+                .value
+                .trim();
+
+
+            const emergency =
+                document
+                .getElementById("emergency")
+                .value
+                .trim();
+
+
+
+            // Required fields
+
+            if (
+                name === "" ||
+                age === "" ||
+                gender === "" ||
+                email === "" ||
+                password === "" ||
+                phone === ""
+            ) {
+
+                alert(
+                    "Please fill all required fields."
+                );
+
+                return;
+            }
+
+
+
+            // Age validation
+
+            const ageNumber =
+                Number(age);
+
+
+            if (
+                isNaN(ageNumber) ||
+                ageNumber < 13 ||
+                ageNumber > 100
+            ) {
+
+                alert(
+                    "Please enter a valid age."
+                );
+
+                return;
+            }
+
+
+
+            // Password validation
+
+            if (
+                password.length < 6
+            ) {
+
+                alert(
+                    "Password must contain at least 6 characters."
+                );
+
+                return;
+            }
+
+
+
+            // Email validation
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (
+                !emailPattern.test(email)
+            ) {
+
+                alert(
+                    "Please enter a valid email address."
+                );
+
+                return;
+            }
+
+
+
+            // Phone validation
+
+            if (
+                phone.length < 10
+            ) {
+
+                alert(
+                    "Please enter a valid phone number."
+                );
+
+                return;
+            }
+
+
+
+            try {
+
+                // Disable button while registering
+
+                registerButton.disabled =
+                    true;
+
+
+                registerButton.textContent =
+                    "Creating Profile...";
+
+
+
+                // Create Firebase Authentication account
+
+                const userCredential =
+                    await createUserWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+
+
+                const user =
+                    userCredential.user;
+
+
+
+                // Save user profile in Firestore
+
+                await setDoc(
+                    doc(
+                        db,
+                        "users",
+                        user.uid
+                    ),
+                    {
+
+                        uid: user.uid,
+
+                        name: name,
+
+                        age: ageNumber,
+
+                        gender: gender,
+
+                        email: email,
+
+                        phone: phone,
+
+                        blood: blood,
+
+                        address: address,
+
+                        emergency: emergency,
+
+                        createdAt:
+                            new Date()
+                            .toISOString()
+
+                    }
+                );
+
+
+
+                // Save basic information locally
+
+                localStorage.setItem(
+                    "uid",
+                    user.uid
+                );
+
+
+                localStorage.setItem(
+                    "name",
+                    name
+                );
+
+
+                localStorage.setItem(
+                    "age",
+                    age
+                );
+
+
+                localStorage.setItem(
+                    "gender",
+                    gender
+                );
+
+
+                localStorage.setItem(
+                    "email",
+                    email
+                );
+
+
+                localStorage.setItem(
+                    "phone",
+                    phone
+                );
+
+
+                localStorage.setItem(
+                    "blood",
+                    blood
+                );
+
+
+                localStorage.setItem(
+                    "address",
+                    address
+                );
+
+
+                localStorage.setItem(
+                    "emergency",
+                    emergency
+                );
+
+
+
+                // Success message
+
+                alert(
+                    "Profile Created Successfully! ❤️"
+                );
+
+
+
+                // Go to dashboard
+
+                window.location.href =
+                    "./dashboard.html";
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Registration Error:",
+                    error
+                );
+
+
+
+                // Restore button
+
+                registerButton.disabled =
+                    false;
+
+
+                registerButton.textContent =
+                    "Create Profile";
+
+
+
+                // Firebase errors
+
+                if (
+                    error.code ===
+                    "auth/email-already-in-use"
+                ) {
+
+                    alert(
+                        "This email is already registered. Please login."
+                    );
+
+                }
+
+
+                else if (
+                    error.code ===
+                    "auth/invalid-email"
+                ) {
+
+                    alert(
+                        "Please enter a valid email address."
+                    );
+
+                }
+
+
+                else if (
+                    error.code ===
+                    "auth/weak-password"
+                ) {
+
+                    alert(
+                        "Password must contain at least 6 characters."
+                    );
+
+                }
+
+
+                else if (
+                    error.code ===
+                    "permission-denied"
+                ) {
+
+                    alert(
+                        "Firestore permission denied. Please check your Firebase Firestore Rules."
+                    );
+
+                }
+
+
+                else {
+
+                    alert(
+                        "Registration failed.\n\n" +
+                        error.message
+                    );
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

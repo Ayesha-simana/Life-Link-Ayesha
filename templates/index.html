@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>LifeLink - Login</title>
+
+
+<style>
+
+/* =========================
+   BASIC RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+
+    min-height: 100vh;
+
+    background:
+    radial-gradient(
+        circle at top right,
+        rgba(255,79,129,.16),
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at bottom left,
+        rgba(255,79,129,.08),
+        transparent 35%
+    ),
+    #0b0b0d;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    color: white;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    min-height: 650px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #15151a,
+        #0e0e10
+    );
+
+    border-radius: 25px;
+
+    display: flex;
+
+    overflow: hidden;
+
+    border: 1px solid #29292e;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.65),
+    0 0 30px rgba(255,79,129,.08);
+}
+
+
+/* =========================
+   LEFT LOGIN SECTION
+========================= */
+
+.left {
+
+    width: 35%;
+
+    background:
+    linear-gradient(
+        145deg,
+        #15151a,
+        #0d0d0f
+    );
+
+    padding: 40px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    position: relative;
+}
+
+
+/* PINK SIDE GLOW */
+
+.left::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: #ff4f81;
+
+    box-shadow:
+    0 0 18px
+    rgba(255,79,129,.65);
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+.logo h1 {
+
+    color: #ff4f81;
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+    0 0 18px
+    rgba(255,79,129,.25);
+}
+
+
+.logo p {
+
+    color: #aaa;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin: 8px 0;
+
+    border-radius: 10px;
+
+    border: 1px solid #34343a;
+
+    font-size: 16px;
+
+    outline: none;
+
+    background: #101012;
+
+    color: white;
+
+    transition: .3s;
+}
+
+
+input::placeholder {
+
+    color: #777;
+}
+
+
+input:focus {
+
+    border: 1px solid #ff4f81;
+
+    box-shadow:
+    0 0 0 3px
+    rgba(255,79,129,.12),
+    0 0 15px
+    rgba(255,79,129,.08);
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    margin-top: 12px;
+
+    transition: .3s;
+}
+
+
+button:active {
+
+    transform: scale(.98);
+}
+
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login {
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4f81,
+        #e91e63
+    );
+
+    color: white;
+
+    box-shadow:
+    0 6px 18px
+    rgba(255,79,129,.25);
+}
+
+
+.login:hover {
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff628e,
+        #e91e63
+    );
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   REGISTER BUTTON
+========================= */
+
+.register {
+
+    background: #20151a;
+
+    color: #ff4f81;
+
+    border:
+    1px solid
+    rgba(255,79,129,.45);
+}
+
+
+.register:hover {
+
+    background: #291820;
+
+    border-color: #ff4f81;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   RIGHT SECTION
+========================= */
+
+.right {
+
+    width: 65%;
+
+    background:
+    radial-gradient(
+        circle at top right,
+        rgba(255,79,129,.20),
+        transparent 38%
+    ),
+    linear-gradient(
+        145deg,
+        #111114,
+        #0b0b0d
+    );
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: white;
+
+    padding: 40px;
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+/* PINK TOP GLOW */
+
+.right::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        #ff4f81,
+        transparent
+    );
+
+    box-shadow:
+    0 0 15px
+    rgba(255,79,129,.5);
+}
+
+
+/* =========================
+   RIGHT TITLE
+========================= */
+
+.right h1 {
+
+    font-size: 48px;
+
+    margin-bottom: 10px;
+
+    color: #ff4f81;
+
+    text-shadow:
+    0 0 20px
+    rgba(255,79,129,.22);
+}
+
+
+.right > p {
+
+    font-size: 20px;
+
+    margin-bottom: 35px;
+
+    color: #ccc;
+}
+
+
+/* =========================
+   SERVICE CARDS
+   DISPLAY ONLY
+========================= */
+
+.cards {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+}
+
+
+.card {
+
+    background:
+    linear-gradient(
+        145deg,
+        #18181c,
+        #101012
+    );
+
+    color: white;
+
+    width: 210px;
+
+    min-height: 190px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+    1px solid #29292e;
+
+    box-shadow:
+    0 10px 25px
+    rgba(0,0,0,.55);
+
+    padding: 20px;
+
+    /* IMPORTANT:
+       Cards are NOT clickable */
+
+    cursor: default;
+
+    transition: .3s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* PINK CARD ACCENT */
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: #ff4f81;
+
+    box-shadow:
+    0 0 12px
+    rgba(255,79,129,.5);
+}
+
+
+/* ONLY VISUAL HOVER EFFECT */
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+    border-color:
+    rgba(255,79,129,.45);
+
+    box-shadow:
+    0 15px 30px
+    rgba(0,0,0,.65),
+    0 0 18px
+    rgba(255,79,129,.08);
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.icon {
+
+    font-size: 50px;
+
+    margin-bottom: 13px;
+
+    filter:
+    drop-shadow(
+        0 0 8px
+        rgba(255,79,129,.15)
+    );
+}
+
+
+/* =========================
+   CARD TITLE
+========================= */
+
+.card h2 {
+
+    margin-bottom: 8px;
+
+    font-size: 21px;
+
+    color: #ff4f81;
+}
+
+
+/* =========================
+   CARD DESCRIPTION
+========================= */
+
+.card p {
+
+    font-size: 14px;
+
+    text-align: center;
+
+    color: #999;
+
+    line-height: 1.4;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    body {
+
+        padding: 15px;
+
+        align-items: flex-start;
+    }
+
+
+    .container {
+
+        flex-direction: column;
+
+        min-height: auto;
+
+        margin: 15px 0;
+    }
+
+
+    .left {
+
+        width: 100%;
+
+        padding: 35px;
+    }
+
+
+    .right {
+
+        width: 100%;
+
+        padding: 40px 25px;
+    }
+
+
+    .cards {
+
+        flex-wrap: wrap;
+
+        gap: 20px;
+    }
+
+
+    .card {
+
+        width: 220px;
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 0;
+
+        display: block;
+
+        min-height: 100vh;
+    }
+
+
+    .container {
+
+        width: 100%;
+
+        min-height: 100vh;
+
+        margin: 0;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        border: none;
+    }
+
+
+    /* LOGIN */
+
+    .left {
+
+        width: 100%;
+
+        padding: 35px 22px 30px;
+    }
+
+
+    .left::before {
+
+        width: 3px;
+
+    }
+
+
+    .logo {
+
+        margin-bottom: 20px;
+    }
+
+
+    .logo h1 {
+
+        font-size: 34px;
+    }
+
+
+    .logo p {
+
+        font-size: 14px;
+    }
+
+
+    input {
+
+        padding: 13px;
+
+        font-size: 15px;
+
+        margin: 7px 0;
+    }
+
+
+    button {
+
+        padding: 13px;
+
+        font-size: 16px;
+
+        margin-top: 10px;
+    }
+
+
+    /* RIGHT */
+
+    .right {
+
+        width: 100%;
+
+        padding: 35px 18px 45px;
+    }
+
+
+    .right h1 {
+
+        font-size: 35px;
+
+        margin-bottom: 8px;
+    }
+
+
+    .right > p {
+
+        font-size: 16px;
+
+        margin-bottom: 25px;
+
+        line-height: 1.4;
+    }
+
+
+    /* CARDS */
+
+    .cards {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 18px;
+
+        align-items: center;
+    }
+
+
+    .card {
+
+        width: 100%;
+
+        max-width: 350px;
+
+        min-height: 170px;
+
+        padding: 20px;
+
+        cursor: default;
+    }
+
+
+    .card:hover {
+
+        transform: none;
+    }
+
+
+    .icon {
+
+        font-size: 45px;
+
+        margin-bottom: 9px;
+    }
+
+
+    .card h2 {
+
+        font-size: 21px;
+    }
+
+
+    .card p {
+
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 380px) {
+
+    .left {
+
+        padding: 25px 16px;
+    }
+
+
+    .logo h1 {
+
+        font-size: 30px;
+    }
+
+
+    .logo p {
+
+        font-size: 13px;
+    }
+
+
+    .right {
+
+        padding: 30px 15px 40px;
+    }
+
+
+    .right h1 {
+
+        font-size: 30px;
+    }
+
+
+    .right > p {
+
+        font-size: 15px;
+    }
+
+
+    .card {
+
+        min-height: 160px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MAIN CONTAINER
+========================= -->
+
+<div class="container">
+
+
+<!-- =========================
+     LOGIN SECTION
+========================= -->
+
+<div class="left">
+
+
+    <div class="logo">
+
+        <h1>❤️ LifeLink</h1>
+
+        <p>
+            Connecting Lives.<br>
+            Saving Lives.
+        </p>
+
+    </div>
+
+
+    <!-- USERNAME -->
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Username"
+        autocomplete="username"
+    >
+
+
+    <!-- EMAIL -->
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Email"
+        autocomplete="email"
+    >
+
+
+    <!-- PASSWORD -->
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+    >
+
+
+    <!-- LOGIN -->
+
+    <button
+        class="login"
+        id="loginButton"
+        type="button"
+    >
+
+        Login
+
+    </button>
+
+
+    <!-- REGISTER -->
+
+    <button
+        class="register"
+        id="registerButton"
+        type="button"
+    >
+
+        Create New Profile
+
+    </button>
+
+
+</div>
+
+
+
+<!-- =========================
+     RIGHT SERVICE SECTION
+========================= -->
+
+<div class="right">
+
+
+    <h1>
+        ❤️ LifeLink
+    </h1>
+
+
+    <p>
+        Your safety and support, connected.
+    </p>
+
+
+    <div class="cards">
+
+
+        <!-- =====================
+             SAFEHER
+             DISPLAY ONLY
+        ====================== -->
+
+        <div class="card">
+
+            <div class="icon">
+                🛡️
+            </div>
+
+
+            <h2>
+                SafeHer
+            </h2>
+
+
+            <p>
+                Women's Safety &
+                Emergency Assistance
+            </p>
+
+        </div>
+
+
+
+        <!-- =====================
+             BLOODCONNECT
+             DISPLAY ONLY
+        ====================== -->
+
+        <div class="card">
+
+            <div class="icon">
+                🩸
+            </div>
+
+
+            <h2>
+                BloodConnect
+            </h2>
+
+
+            <p>
+                Find Blood Donors &
+                Save Lives
+            </p>
+
+        </div>
+
+
+
+        <!-- =====================
+             FOODSHARE
+             DISPLAY ONLY
+        ====================== -->
+
+        <div class="card">
+
+            <div class="icon">
+                🍱
+            </div>
+
+
+            <h2>
+                FoodShare
+            </h2>
+
+
+            <p>
+                Share Surplus Food &
+                Help Those in Need
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FIREBASE LOGIN
+===================================================== -->
+
+<script type="module">
+
+    /* =====================================================
+       FIREBASE
+    ===================================================== */
+
+    import { auth } from "./firebase.js";
+
+    import {
+        signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+    /* =====================================================
+       LOGIN
+    ===================================================== */
+
+    async function login() {
+
+        const email =
+            document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById("password")
+                .value;
+
+
+        /* =================================================
+           CHECK REQUIRED FIELDS
+        ================================================= */
+
+        if (email === "" || password === "") {
+
+            alert(
+                "Please enter your email and password."
+            );
+
+            return;
+        }
+
+
+        /* =================================================
+           LOGIN BUTTON
+        ================================================= */
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+
+        loginButton.disabled = true;
+
+
+        loginButton.textContent =
+            "Logging in...";
+
+
+        try {
+
+            /* =================================================
+               FIREBASE AUTHENTICATION
+            ================================================= */
+
+            const userCredential =
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+
+            const user =
+                userCredential.user;
+
+
+            console.log(
+                "Login successful:",
+                user.uid
+            );
+
+
+            /* =================================================
+               SAVE USER UID
+               This is optional but useful for your project.
+            ================================================= */
+
+            localStorage.setItem(
+                "uid",
+                user.uid
+            );
+
+
+            localStorage.setItem(
+                "email",
+                user.email || ""
+            );
+
+
+            /* =================================================
+               GO TO DASHBOARD
+            ================================================= */
+
+            window.location.href =
+                "dashboard.html";
+
+
+        } catch (error) {
+
+            console.error(
+                "Login Error:",
+                error
+            );
+
+
+            /* =================================================
+               RESTORE BUTTON
+            ================================================= */
+
+            loginButton.disabled = false;
+
+
+            loginButton.textContent =
+                "Login";
+
+
+            /* =================================================
+               ERROR MESSAGES
+            ================================================= */
+
+            if (
+                error.code ===
+                "auth/invalid-credential"
+            ) {
+
+                alert(
+                    "Incorrect email or password."
+                );
+
+            }
+
+            else if (
+                error.code ===
+                "auth/user-not-found"
+            ) {
+
+                alert(
+                    "No account found with this email."
+                );
+
+            }
+
+            else if (
+                error.code ===
+                "auth/wrong-password"
+            ) {
+
+                alert(
+                    "Incorrect password."
+                );
+
+            }
+
+            else if (
+                error.code ===
+                "auth/invalid-email"
+            ) {
+
+                alert(
+                    "Please enter a valid email address."
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "Login failed.\n\n" +
+                    error.message
+                );
+
+            }
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       CREATE NEW PROFILE
+    ===================================================== */
+
+    function openRegister() {
+
+        window.location.href =
+            "register.html";
+
+    }
+
+
+
+    /* =====================================================
+       BUTTON EVENTS
+    ===================================================== */
+
+    document
+        .getElementById("loginButton")
+        .addEventListener(
+            "click",
+            login
+        );
+
+
+    document
+        .getElementById("registerButton")
+        .addEventListener(
+            "click",
+            openRegister
+        );
+
+</script>
+
+
+</body>
+
+</html>
